@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="onastick.css">
 <style type="text/css"></style>
 </head>
-<body class="detailsubheading">
+<body class="detailtext">
 <h1 align="center" span class="detailheading">Temperature Trends</h1>
 <h2 span class="detailsubheading" align="center">Number of days where maximum temperature fell in the following temperature ranges</h2>
 <table width="85%" border="1" align="center" span class="detailtext">
@@ -127,8 +127,8 @@ while ( $current_year >= 2019 )
 ?>
 </table>
 <h2 span class="detailsubheading" align="center">Averages</h2>
-<table width="25%" border="1" align="center" span class="detailtext">
-<tr><td></td><<td span class="detailsubheading" align="center">Max Average</td><td class="detailsubheading" align="center">Min Average</td></tr>
+<table width="50%" border="1" align="center" span class="detailtext">
+<tr><td></td><td span class="detailsubheading" align="center">Max Average</td><td class="detailsubheading" align="center">Min Average</td></tr>
 <?php
 $current_year = $date_info['year'];
 $max_totals = 0 ;
@@ -161,7 +161,7 @@ while ( $current_year >= 2019 )
     
     print("<td width=\"10%\" align=\"center\">" . $current_year . "</td>\n") ;
     print("<td width=\"10%\" align=\"center\">" . $max_avg . "&deg;C (" . round(to_fahrenheit($max_avg),2) . "&deg;F)" . "</td>" . "\n") ;
-    print("<td width=\"10%\" align=\"center\">" . $min_avg . "&deg;C(" . round(to_fahrenheit($min_avg),2) . "&deg;F)" . "</td>" . "\n") ;
+    print("<td width=\"10%\" align=\"center\">" . $min_avg . "&deg;C (" . round(to_fahrenheit($min_avg),2) . "&deg;F)" . "</td>" . "\n") ;
         echo "</tr>\n";
     $current_year-- ;
 }
