@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 <head>
 <title>Weather</title>
@@ -54,7 +55,7 @@ while ( $current_year >= 2019 )
     // the date ranges
     $start_date = $current_year . "-01-01" ;
     $end_date = $current_year . "-12-31" ;
-    $query = "select * from temperature where date<='" . 
+    $query = "select Max from temperature where date<='" . 
         $end_date . "' and date>='" . $start_date . " ';" ;
     $result = $mysqli->query($query) ;
     while ( $row = $result->fetch_assoc())
@@ -102,7 +103,7 @@ while ( $current_year >= 2019 )
     // the date ranges
     $start_date = $current_year . "-01-01" ;
     $end_date = $current_year . "-12-31" ;
-    $query = "select * from temperature where date<='" . 
+    $query = "select Min from temperature where date<='" . 
         $end_date . "' and date>='" . $start_date . " ';" ;
     $result = $mysqli->query($query) ;
     while ( $row = $result->fetch_assoc())
@@ -125,7 +126,48 @@ while ( $current_year >= 2019 )
 }
 ?>
 </table>
+<h2 span class="detailsubheading" align="center">Averages</h2>
+<table width="25%" border="1" align="center" span class="detailtext">
+<tr><td></td><<td span class="detailsubheading" align="center">Max Average</td><td class="detailsubheading" align="center">Min Average</td></tr>
+<?php
+$current_year = $date_info['year'];
+$max_totals = 0 ;
+$min_totals = 0 ;
+$day_count = 0 ;
 
+while ( $current_year >= 2019 )
+{
+	 if ( is_leap_year($current_year))
+	     $days_in_year = 366 ;
+	 else
+	     $days_in_year = 365 ;
+	         
+    // the date ranges
+    $start_date = $current_year . "-01-01" ;
+    $end_date = $current_year . "-12-31" ;
+    $query = "select Min,Max from temperature where date<='" . 
+        $end_date . "' and date>='" . $start_date . " ';" ;
+    $result = $mysqli->query($query) ;
+    while ( $row = $result->fetch_assoc())
+    {
+        $max_totals+=$row['Max'];
+        $min_totals+=$row['Min'];
+        $day_count++ ;
+    }
+    
+    echo "<tr>\n";
+    $max_avg = round((float)$max_totals / (float)$day_count,2) ;
+    $min_avg = round((float)$min_totals / (float)$day_count,2) ;
+    
+    print("<td width=\"10%\" align=\"center\">" . $current_year . "</td>\n") ;
+    print("<td width=\"10%\" align=\"center\">" . $max_avg . "&deg;C (" . round(to_fahrenheit($max_avg),2) . "&deg;F)" . "</td>" . "\n") ;
+    print("<td width=\"10%\" align=\"center\">" . $min_avg . "&deg;C(" . round(to_fahrenheit($min_avg),2) . "&deg;F)" . "</td>" . "\n") ;
+        echo "</tr>\n";
+    $current_year-- ;
+}
+?>
+</table>
+<p align="center"><span class="footertext">&copy;2018-2026 <a href="https://www.onasticksoftware.co.uk" class="detailtextlink">OnAStickSoftware</a></span></p>
 </body>
 </html>
 
