@@ -1,10 +1,10 @@
-#!/usr/bin/python2
 import socket
 import time
 import xml.etree.ElementTree as ET
 import datetime
 import MySQLdb
 import collections
+import os
 
 # this receives the weather packets, broadcast by rasp-pi4
 # and makes them available via a number of routes
@@ -415,7 +415,8 @@ while True:
             ET.SubElement(hourly_nodes,"hour", value=str(hour)).text = str(rainfall)
         
     tree = ET.ElementTree(root_node)
-    tree.write("/dev/shm/weather.xml",xml_declaration=True,encoding='utf-8')
+    tree.write("/dev/shm/weather_tmp.xml",xml_declaration=True,encoding='utf-8')
+    os.rename("/dev/shm/weather_tmp.xml","/dev/shm/weather.xml")
 
             
 
