@@ -23,6 +23,11 @@ temp_sfd.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 listen_address = ('0.0.0.0',52003)
 temp_sfd.bind(listen_address)
 
+# create remote socket for sending updates to public
+# facing web server
+remote_sfd = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+remote_sfd.connect(('monolith', 53000))
+
 epoch = datetime.datetime.utcfromtimestamp(0)
 
 # min and max temps for today
@@ -417,6 +422,9 @@ while True:
     tree = ET.ElementTree(root_node)
     tree.write("/dev/shm/weather_tmp.xml",xml_declaration=True,encoding='utf-8')
     os.rename("/dev/shm/weather_tmp.xml","/dev/shm/weather.xml")
+    # send update to remote
+    tree.write(remote_sfd.makefile("w"),xml_declaration=True,encoding='utf-8')
+
 
             
 
