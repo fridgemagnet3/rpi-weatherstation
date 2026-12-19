@@ -131,17 +131,13 @@ while ( $current_year >= 2019 )
 <tr><td></td><td span class="detailsubheading" align="center">Max Average</td><td class="detailsubheading" align="center">Min Average</td></tr>
 <?php
 $current_year = $date_info['year'];
-$max_totals = 0 ;
-$min_totals = 0 ;
-$day_count = 0 ;
 
 while ( $current_year >= 2019 )
 {
-	 if ( is_leap_year($current_year))
-	     $days_in_year = 366 ;
-	 else
-	     $days_in_year = 365 ;
-	         
+    $max_totals = 0 ;
+    $min_totals = 0 ;
+    $day_count = 0 ;
+
     // the date ranges
     $start_date = $current_year . "-01-01" ;
     $end_date = $current_year . "-12-31" ;
