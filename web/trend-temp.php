@@ -127,22 +127,25 @@ while ( $current_year >= 2019 )
 ?>
 </table>
 <h2 span class="detailsubheading" align="center">Averages</h2>
-<table width="50%" border="1" align="center" span class="detailtext">
-<tr><td></td><td span class="detailsubheading" align="center">Max Average</td><td class="detailsubheading" align="center">Min Average</td></tr>
+<table width="75%" border="1" align="center" span class="detailtext">
+<tr><td></td><td span class="detailsubheading" align="center">Max Average</td><td class="detailsubheading" align="center">Year on year</td><td class="detailsubheading" align="center">Min Average</td><td class="detailsubheading" align="center">Year on year</td></tr>
 <?php
-$current_year = $date_info['year'];
 
-while ( $current_year >= 2019 )
+// build arrays of max/min averages for the available years
+$current_year = $date_info['year'];
+$max_avgs = array() ;
+$min_avgs = array() ;
+for($year=2019 ; $year <= $current_year ; $year++)
 {
     $max_totals = 0 ;
     $min_totals = 0 ;
     $day_count = 0 ;
 
     // the date ranges
-    $start_date = $current_year . "-01-01" ;
-    $end_date = $current_year . "-12-31" ;
-    $query = "select Min,Max from temperature where date<='" . 
-        $end_date . "' and date>='" . $start_date . " ';" ;
+    $start_date = $year . "-01-01" ;
+    $end_date = $year . "-12-31" ;
+    $query = "select Min,Max from temperature where date<='" .
+    $end_date . "' and date>='" . $start_date . " ';" ;
     $result = $mysqli->query($query) ;
     while ( $row = $result->fetch_assoc())
     {
@@ -150,15 +153,41 @@ while ( $current_year >= 2019 )
         $min_totals+=$row['Min'];
         $day_count++ ;
     }
-    
+
+    $max_avgs[$year] = round((float)$max_totals / (float)$day_count,2) ;
+    $min_avgs[$year] = round((float)$min_totals / (float)$day_count,2) ;
+}
+
+// output the results
+while ( $current_year >= 2019 )
+{
     echo "<tr>\n";
-    $max_avg = round((float)$max_totals / (float)$day_count,2) ;
-    $min_avg = round((float)$min_totals / (float)$day_count,2) ;
     
     print("<td width=\"10%\" align=\"center\">" . $current_year . "</td>\n") ;
-    print("<td width=\"10%\" align=\"center\">" . $max_avg . "&deg;C (" . round(to_fahrenheit($max_avg),2) . "&deg;F)" . "</td>" . "\n") ;
-    print("<td width=\"10%\" align=\"center\">" . $min_avg . "&deg;C (" . round(to_fahrenheit($min_avg),2) . "&deg;F)" . "</td>" . "\n") ;
-        echo "</tr>\n";
+    print("<td width=\"10%\" align=\"center\">" . $max_avgs[$current_year] . "&deg;C (" .
+        round(to_fahrenheit($max_avgs[$current_year]),2) . "&deg;F)</td>\n") ;
+    if ( $current_year != 2019 )
+    {
+        $delta = round($max_avgs[$current_year] - $max_avgs[$current_year-1],2);
+        print("<td width=\"10%\" align=\"center\">" . $delta . "&deg;C (" .
+        round(to_fahrenheit($delta)-32,2) . "&deg;F)</td>\n") ;
+    }
+    else
+        print("<td width=\"10%\" align=\"center\">-</td>\n") ;
+
+    print("<td width=\"10%\" align=\"center\">" . $min_avgs[$current_year] . "&deg;C (" .
+        round(to_fahrenheit($min_avgs[$current_year]),2) . "&deg;F)</td>\n") ;
+
+    if ( $current_year != 2019 )
+    {
+        $delta = round($min_avgs[$current_year] - $min_avgs[$current_year-1],2);
+        print("<td width=\"10%\" align=\"center\">" . $delta . "&deg;C (" .
+        round(to_fahrenheit($delta)-32,2) . "&deg;F)</td>\n") ;
+    }
+    else
+        print("<td width=\"10%\" align=\"center\">-</td>\n") ;
+
+    echo "</tr>\n";
     $current_year-- ;
 }
 ?>
